@@ -1,0 +1,42 @@
+presidio : 
+pip install presidio_analyzer
+pip install presidio_anonymizer
+python -m spacy download en_core_web_lg //langue de détection
+python -m spacy download fr_core_web_lg
+pip install presidio_structured
+https://presidio.dataprivacystack.org/
+
+faker : 
+pip install faker
+https://faker.readthedocs.io/en/stable/
+https://www.kaggle.com/code/carlmcbrideellis/data-anonymization-using-faker-titanic-example
+
+
+scrubadub :
+pip install scrubadub
+pip install scrubadub_spacy #Different package for names (does not work without it)
+
+
+SDV : 
+pip install sdv
+besoin d'activer les chemins longs dans windows
+Set-ItemProperty -Path 'HKLM:\SYSTEM\CurrentControlSet\Control\FileSystem' -Name 'LongPathsEnabled' -Value 1
+sur powershell en administrator.
+pip install jupyter
+jupyter notebook
+--> Quand ca se lance dasn le navigateur, aller à examples/synthetic_records.ipynb
+
+Gretel :
+pip install gretel-synthetics
+pip install jupyter
+jupyter notebook --> aller dans exemples
+--> Ne marche pas --> il ne fallait pas faire pip install mais un git clone du repo pour avoir accès aux exemples
+
+ARX 
+telecharger l'app via https://arx.deidentifier.org/downloads/
+
+OpenDP :
+pip install opendp
+
+Google Differential Privacy
+pip install pipeline-dp pydp pandas numpy

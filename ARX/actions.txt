@@ -1,0 +1,67 @@
+Pour tester **ARX Anonymization Tool** avec votre fichier `donnees_privees.csv`, la méthode la plus simple et interactive consiste à utiliser l'application graphique (**GUI**).
+
+---
+
+### Étape 1 : Téléchargement et Lancement
+
+1. **Prérequis :** Assurez-vous que **Java (JRE/JDK 8 ou supérieur)** est installé sur votre machine.
+2. Rendez-vous sur la page officielle de téléchargement : [https://arx.deidentifier.org/downloads/](https://arx.deidentifier.org/downloads/)
+3. Téléchargez la version correspondant à votre système d'exploitation (Windows, macOS ou Linux).
+4. Décompressez l'archive et lancez l'exécutable `arx.exe` (ou le script de lancement sur Linux/Mac).
+
+---
+
+### Étape 2 : Importer vos données
+
+1. Dans le menu en haut à gauche, cliquez sur **File > Import data**.
+2. Sélectionnez **CSV file** et choisissez votre fichier `donnees_privees.csv`.
+3. Vérifiez les options de séparateur (virgule `,`) et cliquez sur **Finish**. Votre table de 100 lignes s'affiche dans l'onglet *Input data*.
+
+---
+
+### Étape 3 : Classifier les types d'attributs
+
+Dans l'onglet **Configuration**, vous devez définir le rôle de chaque colonne pour le moteur d'anonymisation :
+
+| Colonne | Type d'attribut à choisir | Justification |
+| --- | --- | --- |
+| `nom`, `prenom`, `email` | **Identifying** *(Identifiant direct)* | Permet l'identification directe d'une personne $\rightarrow$ ARX va automatiquement les supprimer/masquer. |
+| `age`, `departement` | **Quasi-identifying** *(Quasi-identifiant)* | Prises ensemble, ces informations peuvent permettre de ré-identifier quelqu'un par croisement. |
+| `couleur_yeux` | **Sensitive** ou **Insensitive** | Information d'attribut (à protéger avec $\ell$-Diversity si considérée comme sensible). |
+
+---
+
+### Étape 4 : Définir des hiérarchies de généralisation (*Generalization Hierarchies*)
+
+Pour les quasi-identifiants (`age`, `departement`), ARX a besoin de savoir comment regrouper les valeurs pour réduire le risque.
+
+1. Faites un clic droit sur la colonne **`age`** > **Create hierarchy...**
+2. Choisissez **Intervals based** :
+* Définissez par exemple des tranches de 10 ans : `[18, 30)`, `[30, 50)`, `[50, 75]`, puis des tranches plus larges `[18, 50)`, `[50, 75]`, jusqu'à `*` (tous les âges).
+
+
+3. Faites un clic droit sur la colonne **`departement`** > **Create hierarchy...** (ou regroupez par région/territoire).
+
+---
+
+### Étape 5 : Définir le critère de confidentialité (ex : $k$-Anonymity)
+
+1. Dans la section **Privacy models** (en bas à gauche), cliquez sur **Add**.
+2. Choisissez le modèle **$k$-Anonymity**.
+3. Fixez la valeur $k = 5$ (cela garantit que chaque combinaison d'âge et de département apparaîtra au minimum 5 fois dans le résultat final, rendant impossible l'isolation d'un individu parmi moins de 5 personnes).
+
+---
+
+### Étape 6 : Lancer l'anonymisation et analyser le résultat
+
+1. Cliquez sur le bouton vert **Anonymize** (icône *Play* dans la barre d'outils).
+2. ARX calcule le treillis de solutions optimales en arbitrant entre :
+* **Risque de ré-identification** (onglet *Risk analysis*).
+* **Perte d'information / Utilité des données** (onglet *Utility analysis*).
+
+
+3. Cliquez sur l'onglet **Output data** pour voir les données anonymisées générées.
+4. Exportez le résultat nettoyé via **File > Export data**.
+
+
+```
